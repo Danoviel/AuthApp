@@ -1,0 +1,23 @@
+// Prisma schema — Lab 13 (autenticación con credenciales)
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String // hash bcrypt, nunca en texto plano
+  createdAt DateTime @default(now())
+
+  // Control de intentos fallidos (bloqueo de login)
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+}
